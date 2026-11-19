@@ -1,0 +1,256 @@
+# ==========================================
+# CONFIGURAÇÃO DO AMBIENTE LOCAL
+# ==========================================
+@URL = http://localhost:3000
+@TOKEN = {{login.response.body.token}}
+
+### ==========================================
+### 1. STATUS DA API
+### ==========================================
+GET {{URL}}/
+
+### ==========================================
+### 2. USUÁRIOS E AUTENTICAÇÃO
+### ==========================================
+
+### 2.1. Cadastrar Usuário Cliente 1
+POST {{URL}}/usuario
+Content-Type: application/json
+
+{
+  "nome": "João Ferreira",
+  "email": "joao.leitor@email.com",
+  "senha": "123",
+  "cpf": "12345678901",
+  "tipo": "CLIENTE"
+}
+
+### 2.2. Cadastrar Usuário Cliente 2
+POST {{URL}}/usuario
+Content-Type: application/json
+
+{
+  "nome": "Maria Santos",
+  "email": "maria.devocional@email.com",
+  "senha": "123",
+  "cpf": "98765432100",
+  "tipo": "CLIENTE"
+}
+
+### 2.3. Cadastrar Usuário Admin
+POST {{URL}}/usuario
+Content-Type: application/json
+
+{
+  "nome": "Administrador Livraria",
+  "email": "admin@livraria.com",
+  "senha": "admin",
+  "cpf": "11122233344",
+  "tipo": "ADMIN"
+}
+
+### 2.4. Realizar Login (Execute esta requisição para capturar o @TOKEN automaticamente)
+# @name login
+POST {{URL}}/login
+Content-Type: application/json
+
+{
+  "email": "joao.leitor@email.com",
+  "senha": "123"
+}
+
+### 2.5. Listar Todos os Usuários
+GET {{URL}}/usuarios
+Authorization: Bearer {{TOKEN}}
+
+### 2.6. Consultar Usuário por ID
+GET {{URL}}/usuario/1
+Authorization: Bearer {{TOKEN}}
+
+### 2.7. Atualizar Usuário
+PUT {{URL}}/usuario/1
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "nome": "João Ferreira Silva",
+  "email": "joao.leitor@email.com",
+  "senha": "123",
+  "cpf": "12345678901",
+  "tipo": "CLIENTE"
+}
+
+### 2.8. Deletar Usuário (Ex: ID 2)
+DELETE {{URL}}/usuario/2
+Authorization: Bearer {{TOKEN}}
+
+
+### ==========================================
+### 3. CATEGORIAS DE BÍBLIAS
+### ==========================================
+
+### 3.1. Cadastrar Categoria 1 (Bíblias de Estudo)
+POST {{URL}}/categoria
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "nome": "Bíblias de Estudo",
+  "descricao": "Contém notas explicativas, mapas, concordância e artigos teológicos."
+}
+
+### 3.2. Cadastrar Categoria 2 (Devocionais e Femininas)
+POST {{URL}}/categoria
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "nome": "Devocionais e Femininas",
+  "descricao": "Bíblias com plano de leitura diária e edições especiais."
+}
+
+### 3.3. Cadastrar Categoria 3 (Infantis)
+POST {{URL}}/categoria
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "nome": "Bíblias Infantis",
+  "descricao": "Linguagem simplificada e ilustrações para crianças."
+}
+
+### 3.4. Listar Categorias (Rota Pública)
+GET {{URL}}/categorias
+
+### 3.5. Consultar Categoria por ID
+GET {{URL}}/categoria/1
+Authorization: Bearer {{TOKEN}}
+
+### 3.6. Atualizar Categoria
+PUT {{URL}}/categoria/1
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "nome": "Bíblias de Estudo e Teológicas",
+  "descricao": "Contém comentários avançados, exegese, mapas e gráficos."
+}
+
+
+### ==========================================
+### 4. PRODUTOS (BÍBLIAS)
+### ==========================================
+
+### 4.1. Cadastrar Bíblia 1
+POST {{URL}}/produto
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "titulo": "Bíblia de Estudo de Genebra",
+  "traducao": "ARA (Almeida Revista e Atualizada)",
+  "preco": 189.90,
+  "imagemUrl": "https://imagem.com/genebra.jpg",
+  "idCategoria": 1
+}
+
+### 4.2. Cadastrar Bíblia 2
+POST {{URL}}/produto
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "titulo": "Bíblia de Estudo NVI",
+  "traducao": "NVI (Nova Versão Internacional)",
+  "preco": 169.00,
+  "imagemUrl": "https://imagem.com/nvi-estudo.jpg",
+  "idCategoria": 1
+}
+
+### 4.3. Cadastrar Bíblia 3
+POST {{URL}}/produto
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "titulo": "Bíblia da Mulher que Ora",
+  "traducao": "ARC (Almeida Revista e Corrigida)",
+  "preco": 89.90,
+  "imagemUrl": "https://imagem.com/mulher-ora.jpg",
+  "idCategoria": 2
+}
+
+### 4.4. Cadastrar Bíblia 4
+POST {{URL}}/produto
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "titulo": "Bíblia Infantil Ilustrada",
+  "traducao": "NTLH (Nova Tradução na Linguagem de Hoje)",
+  "preco": 59.90,
+  "imagemUrl": "https://imagem.com/infantil.jpg",
+  "idCategoria": 3
+}
+
+### 4.5. Cadastrar Bíblia 5
+POST {{URL}}/produto
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "titulo": "Bíblia Thompson",
+  "traducao": "ARC (Almeida Revista e Corrigida)",
+  "preco": 210.00,
+  "imagemUrl": "https://imagem.com/thompson.jpg",
+  "idCategoria": 1
+}
+
+### 4.6. Listar Produtos (Rota Pública)
+GET {{URL}}/produtos
+
+### 4.7. Consultar Produto por ID
+GET {{URL}}/produto/1
+Authorization: Bearer {{TOKEN}}
+
+### 4.8. Atualizar Produto
+PUT {{URL}}/produto/1
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "titulo": "Bíblia de Estudo de Genebra - Edição de Luxo",
+  "traducao": "ARA (Almeida Revista e Atualizada)",
+  "preco": 199.90,
+  "imagemUrl": "https://imagem.com/genebra-luxo.jpg",
+  "idCategoria": 1
+}
+
+
+### ==========================================
+### 5. ESTOQUE
+### ==========================================
+
+### 5.1. Criar Estoque para a Bíblia 1
+POST {{URL}}/estoque
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "idProduto": 1,
+  "quantidadeDisponivel": 25
+}
+
+### 5.2. Criar Estoque para a Bíblia 2
+POST {{URL}}/estoque
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "idProduto": 2,
+  "quantidadeDisponivel": 40
+}
+
+### 5.3. Criar Estoque para a Bíblia 3
+POST {{URL}}/estoque
+Authorization: Bearer {{TOKEN
