@@ -180,40 +180,14 @@ Content-Type: application/json
   "idCategoria": 2
 }
 
-### 4.4. Cadastrar Bíblia 4
-POST {{URL}}/produto
-Authorization: Bearer {{TOKEN}}
-Content-Type: application/json
-
-{
-  "titulo": "Bíblia Infantil Ilustrada",
-  "traducao": "NTLH (Nova Tradução na Linguagem de Hoje)",
-  "preco": 59.90,
-  "imagemUrl": "https://imagem.com/infantil.jpg",
-  "idCategoria": 3
-}
-
-### 4.5. Cadastrar Bíblia 5
-POST {{URL}}/produto
-Authorization: Bearer {{TOKEN}}
-Content-Type: application/json
-
-{
-  "titulo": "Bíblia Thompson",
-  "traducao": "ARC (Almeida Revista e Corrigida)",
-  "preco": 210.00,
-  "imagemUrl": "https://imagem.com/thompson.jpg",
-  "idCategoria": 1
-}
-
-### 4.6. Listar Produtos (Rota Pública)
+### 4.4. Listar Produtos (Rota Pública)
 GET {{URL}}/produtos
 
-### 4.7. Consultar Produto por ID
+### 4.5. Consultar Produto por ID
 GET {{URL}}/produto/1
 Authorization: Bearer {{TOKEN}}
 
-### 4.8. Atualizar Produto
+### 4.6. Atualizar Produto
 PUT {{URL}}/produto/1
 Authorization: Bearer {{TOKEN}}
 Content-Type: application/json
@@ -251,6 +225,94 @@ Content-Type: application/json
   "quantidadeDisponivel": 40
 }
 
-### 5.3. Criar Estoque para a Bíblia 3
-POST {{URL}}/estoque
-Authorization: Bearer {{TOKEN
+### 5.3. Listar Estoques
+GET {{URL}}/estoques
+Authorization: Bearer {{TOKEN}}
+
+### 5.4. Atualizar Estoque
+PUT {{URL}}/estoque/1
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "idProduto": 1,
+  "quantidadeDisponivel": 20
+}
+
+
+### ==========================================
+### 6. PEDIDOS E ITENS DO PEDIDO
+### ==========================================
+
+### 6.1. Criar Pedido
+POST {{URL}}/pedido
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "idUsuario": 1,
+  "valorTotal": 368.90
+}
+
+### 6.2. Listar Pedidos
+GET {{URL}}/pedidos
+Authorization: Bearer {{TOKEN}}
+
+### 6.3. Adicionar Item ao Pedido
+POST {{URL}}/itemPedido
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "idPedido": 1,
+  "idProduto": 1,
+  "quantidade": 1,
+  "precoUnitario": 199.90
+}
+
+### 6.4. Listar Itens do Pedido
+GET {{URL}}/itensPedido
+Authorization: Bearer {{TOKEN}}
+
+
+### ==========================================
+### 7. ENTREGAS
+### ==========================================
+
+### 7.1. Cadastrar Entrega
+POST {{URL}}/entrega
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "idPedido": 1,
+  "cep": "88200-000",
+  "rua": "Rua Coronel Buchelle",
+  "numero": "123",
+  "complemento": "Sala 2",
+  "bairro": "Centro",
+  "cidade": "Tijucas",
+  "estado": "SC",
+  "statusEntrega": "EM_PREPARACAO"
+}
+
+### 7.2. Listar Entregas
+GET {{URL}}/entregas
+Authorization: Bearer {{TOKEN}}
+
+### 7.3. Atualizar Entrega
+PUT {{URL}}/entrega/1
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "idPedido": 1,
+  "cep": "88200-000",
+  "rua": "Rua Coronel Buchelle",
+  "numero": "123",
+  "complemento": "Sala 2",
+  "bairro": "Centro",
+  "cidade": "Tijucas",
+  "estado": "SC",
+  "statusEntrega": "EM_TRANSITO"
+}

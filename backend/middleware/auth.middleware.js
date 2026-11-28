@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken')
-const CHAVE_SEGREDO =  'CHAVE_BAIXA'
+const CHAVE_SEGREDO = process.env.JWT_SECRET || 'CHAVE_BAIXA'
 
 function authMiddleware(req, res, next) {
     const authHeader = req.headers['authorization']

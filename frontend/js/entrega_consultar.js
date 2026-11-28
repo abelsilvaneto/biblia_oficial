@@ -22,7 +22,7 @@ form.addEventListener('submit', async (e) => {
         resposta.innerHTML = `
             <p><strong>ID Entrega:</strong> ${dados.codEntrega}</p>
             <p><strong>ID Pedido:</strong> ${dados.idPedido}</p>
-            <p><strong>Endereço:</strong> ${dados.rua}, ${dados.numero} - ${dados.bairro}</p>
+            <p><strong>Endereço:</strong> ${dados.rua}, ${dados.numero}${dados.complemento ? ` (${dados.complemento})` : ''} - ${dados.bairro}</p>
             <p><strong>Cidade/UF:</strong> ${dados.cidade}/${dados.estado} - CEP: ${dados.cep}</p>
             <p><strong>Status:</strong> ${dados.statusEntrega}</p>
         `

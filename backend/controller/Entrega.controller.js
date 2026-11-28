@@ -4,14 +4,19 @@ const Pedido = require('../models/Pedidos')
 const cadastrar = async (req, res) => {
     const valores = req.body
 
-    if (!valores.IdPedido || !valores.cep || !valores.rua || !valores.numero || !valores.bairro || !valores.cidade || !valores.estado) {
+    if (!valores.idPedido || !valores.cep || !valores.rua || !valores.numero || !valores.bairro || !valores.cidade || !valores.estado) {
         return res.status(400).json({ message: 'Campos Obrigatórios' })
     }
 
     try {
-        const pedido = await Pedido.findByPk(valores.IdPedido)
+        const pedido = await Pedido.findByPk(valores.idPedido)
         if (!pedido) {
             return res.status(404).json({ message: 'Pedido não encontrado' })
+        }
+
+        const entregaExistente = await Entrega.findOne({ where: { idPedido: valores.idPedido } })
+        if (entregaExistente) {
+            return res.status(400).json({ message: 'Este pedido já possui um endereço de entrega cadastrado!' })
         }
 
         const dados = await Entrega.create(valores)
@@ -61,10 +66,15 @@ const atualizar = async (req, res) => {
             return res.status(404).json({ message: 'Entrega não encontrada' })
         }
 
-        if (valores.IdPedido) {
-            const pedido = await Pedido.findByPk(valores.IdPedido)
+        if (valores.idPedido) {
+            const pedido = await Pedido.findByPk(valores.idPedido)
             if (!pedido) {
                 return res.status(404).json({ message: 'Pedido não encontrado' })
+            }
+
+            const entregaDuplicada = await Entrega.findOne({ where: { idPedido: valores.idPedido } })
+            if (entregaDuplicada && entregaDuplicada.codEntrega !== Number(id)) {
+                return res.status(400).json({ message: 'Já existe outra entrega cadastrada para este pedido!' })
             }
         }
 

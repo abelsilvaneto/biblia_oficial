@@ -4,12 +4,12 @@ const Usuario = require('../models/Usuario')
 const cadastrar = async (req, res) => {
     const valores = req.body
 
-    if (!valores.IdUsuario || valores.valorTotal === undefined) {
+    if (!valores.idUsuario || valores.valorTotal === undefined) {
         return res.status(400).json({ message: 'Campos Obrigatórios' })
     }
 
     try {
-        const usuario = await Usuario.findByPk(valores.IdUsuario)
+        const usuario = await Usuario.findByPk(valores.idUsuario)
         if (!usuario) {
             return res.status(404).json({ message: 'Usuário não encontrado' })
         }

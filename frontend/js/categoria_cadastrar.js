@@ -4,13 +4,16 @@ const resposta = document.getElementById('resposta')
 form.addEventListener('submit', async (e) => {
     e.preventDefault()
 
-    const nome = document.getElementById('nome').value
+    const payload = {
+        nome: document.getElementById('nome').value,
+        descricao: document.getElementById('descricao').value || null
+    }
 
     try {
         const res = await fetch(`${API_URL}/categoria`, {
             method: 'POST',
             headers: getHeaders(true),
-            body: JSON.stringify({ nome })
+            body: JSON.stringify(payload)
         })
 
         const dados = await res.json()

@@ -10,6 +10,7 @@ const Entrega = db.define('entrega', {
   idPedido: {
     type: DataTypes.INTEGER,
     allowNull: false,
+    unique: true,
     references: {
       model: 'pedidos',
       key: 'codPedido'

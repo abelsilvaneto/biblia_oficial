@@ -20,7 +20,7 @@ form.addEventListener('submit', async (e) => {
         }
 
         resposta.innerHTML = `
-            ${dados.imagemUrl ? `<img src="${dados.imagemUrl}" alt="${dados.titulo}" style="max-width: 140px; border-radius: 6px;">` : ''}
+            ${dados.imagemUrl ? `<img src="${dados.imagemUrl}" alt="${dados.titulo}" onerror="this.style.display='none'" style="max-width: 140px; border-radius: 6px;">` : ''}
             <p><strong>ID:</strong> ${dados.codProduto}</p>
             <p><strong>Título:</strong> ${dados.titulo}</p>
             <p><strong>Tradução:</strong> ${dados.traducao}</p>

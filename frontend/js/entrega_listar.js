@@ -24,7 +24,7 @@ async function carregarEntregas() {
             <div class="card">
                 <p><strong>ID Entrega:</strong> ${ent.codEntrega}</p>
                 <p><strong>ID Pedido:</strong> ${ent.idPedido}</p>
-                <p><strong>Endereço:</strong> ${ent.rua}, ${ent.numero} - ${ent.bairro}</p>
+                <p><strong>Endereço:</strong> ${ent.rua}, ${ent.numero}${ent.complemento ? ` (${ent.complemento})` : ''} - ${ent.bairro}</p>
                 <p><strong>Cidade/UF:</strong> ${ent.cidade}/${ent.estado} - CEP: ${ent.cep}</p>
                 <p><strong>Status:</strong> ${ent.statusEntrega}</p>
             </div>

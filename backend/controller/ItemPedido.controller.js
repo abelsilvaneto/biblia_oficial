@@ -5,17 +5,17 @@ const Produto = require('../models/Produto')
 const cadastrar = async (req, res) => {
     const valores = req.body
 
-    if (!valores.Idpedido || !valores.Idproduto || valores.quantidade === undefined || valores.precoUnitario === undefined) {
+    if (!valores.idPedido || !valores.idProduto || valores.quantidade === undefined || valores.precoUnitario === undefined) {
         return res.status(400).json({ message: 'Campos Obrigatórios' })
     }
 
     try {
-        const pedido = await Pedido.findByPk(valores.Idpedido)
+        const pedido = await Pedido.findByPk(valores.idPedido)
         if (!pedido) {
             return res.status(404).json({ message: 'Pedido não encontrado' })
         }
 
-        const produto = await Produto.findByPk(valores.Idproduto)
+        const produto = await Produto.findByPk(valores.idProduto)
         if (!produto) {
             return res.status(404).json({ message: 'Produto não encontrado' })
         }
@@ -66,6 +66,20 @@ const atualizar = async (req, res) => {
 
         if (!dados) {
             return res.status(404).json({ message: 'Item do pedido não encontrado' })
+        }
+
+        if (valores.idPedido) {
+            const pedido = await Pedido.findByPk(valores.idPedido)
+            if (!pedido) {
+                return res.status(404).json({ message: 'Pedido não encontrado' })
+            }
+        }
+
+        if (valores.idProduto) {
+            const produto = await Produto.findByPk(valores.idProduto)
+            if (!produto) {
+                return res.status(404).json({ message: 'Produto não encontrado' })
+            }
         }
 
         await ItemPedido.update(valores, { where: { codItemPedido: id } })

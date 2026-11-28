@@ -4,12 +4,12 @@ const Categoria = require('../models/Categoria')
 const cadastrar = async (req, res) => {
     const valores = req.body
 
-    if (!valores.titulo || !valores.traducao || !valores.preco || !valores.IdCategoria) {
+    if (!valores.titulo || !valores.traducao || !valores.preco || !valores.idCategoria) {
         return res.status(400).json({ message: 'Campos Obrigatórios' })
     }
 
     try {
-        const categoria = await Categoria.findByPk(valores.IdCategoria)
+        const categoria = await Categoria.findByPk(valores.idCategoria)
         if (!categoria) {
             return res.status(404).json({ message: 'Categoria não encontrada' })
         }
@@ -52,7 +52,7 @@ const atualizar = async (req, res) => {
     const id = req.params.id
     const valores = req.body
 
-    if (!valores.titulo || !valores.traducao || !valores.preco || !valores.IdCategoria) {
+    if (!valores.titulo || !valores.traducao || !valores.preco || !valores.idCategoria) {
         return res.status(400).json({ message: 'Campos Obrigatórios' })
     }
 
@@ -62,7 +62,7 @@ const atualizar = async (req, res) => {
             return res.status(404).json({ message: 'Produto não encontrado' })
         }
 
-        const categoria = await Categoria.findByPk(valores.IdCategoria)
+        const categoria = await Categoria.findByPk(valores.idCategoria)
         if (!categoria) {
             return res.status(404).json({ message: 'Categoria não encontrada' })
         }

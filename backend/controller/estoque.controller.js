@@ -14,6 +14,11 @@ const cadastrar = async (req, res) => {
             return res.status(404).json({ message: 'Produto não encontrado' })
         }
 
+        const estoqueExistente = await Estoque.findOne({ where: { idProduto: valores.idProduto } })
+        if (estoqueExistente) {
+            return res.status(400).json({ message: 'Este produto já possui um registro de estoque cadastrado!' })
+        }
+
         const dados = await Estoque.create(valores)
         return res.status(201).json({ message: 'Estoque cadastrado com sucesso!', dados })
     } catch (err) {
@@ -65,6 +70,11 @@ const atualizar = async (req, res) => {
             const produto = await Produto.findByPk(valores.idProduto)
             if (!produto) {
                 return res.status(404).json({ message: 'Produto não encontrado' })
+            }
+
+            const estoqueDuplicado = await Estoque.findOne({ where: { idProduto: valores.idProduto } })
+            if (estoqueDuplicado && estoqueDuplicado.codEstoque !== Number(id)) {
+                return res.status(400).json({ message: 'Já existe outro registro de estoque para este produto!' })
             }
         }
 

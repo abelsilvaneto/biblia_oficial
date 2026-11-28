@@ -7,7 +7,7 @@ form.addEventListener('submit', async (e) => {
     const id = document.getElementById('id').value
 
     try {
-        const res = await fetch(`${API_URL}/estoque/${id}`, {
+        const res = await fetch(`${API_URL}/entrega/${id}`, {
             method: 'DELETE',
             headers: getHeaders(true)
         })
@@ -15,7 +15,7 @@ form.addEventListener('submit', async (e) => {
         const dados = await res.json()
 
         if (!res.ok) {
-            mostrarMensagem(resposta, dados.message || 'Erro ao apagar estoque.', true)
+            mostrarMensagem(resposta, dados.message || 'Erro ao apagar entrega.', true)
             return
         }
 

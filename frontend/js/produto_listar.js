@@ -22,7 +22,7 @@ async function carregarProdutos() {
 
         resposta.innerHTML = dados.map(prod => `
             <div class="card">
-                ${prod.imagemUrl ? `<img src="${prod.imagemUrl}" alt="${prod.titulo}" style="max-width: 120px; border-radius: 6px;">` : ''}
+                ${prod.imagemUrl ? `<img src="${prod.imagemUrl}" alt="${prod.titulo}" onerror="this.style.display='none'" style="max-width: 120px; border-radius: 6px;">` : ''}
                 <p><strong>ID:</strong> ${prod.codProduto}</p>
                 <p><strong>Título:</strong> ${prod.titulo}</p>
                 <p><strong>Tradução:</strong> ${prod.traducao}</p>
