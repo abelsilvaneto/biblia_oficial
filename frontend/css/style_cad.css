@@ -4,12 +4,13 @@ input, select {
     border: 2px solid #393222;
     border-radius: 12px;
     text-align: center;
-    padding: 10px 8px;
+    padding: 10px 12px;
     color: #000000;
     font-family: 'Segoe UI', sans-serif;
     font-weight: bold;
-    width: 300px;
-    font-size: 1.1rem;
+    width: 100%;
+    max-width: 340px;
+    font-size: 1.05rem;
     outline: none;
 }
 
@@ -19,7 +20,7 @@ input:focus, select:focus {
 }
 
 label {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: bold;
     color: #000000;
     display: inline-block;
@@ -33,11 +34,12 @@ button, .btn {
     color: #000000;
     border: 2px solid #393222;
     border-radius: 12px;
-    padding: 10px 16px;
+    padding: 10px 18px;
     font-family: 'Segoe UI', sans-serif;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: bold;
     min-width: 180px;
+    max-width: 100%;
     transition: all 0.3s ease;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
 }
@@ -50,14 +52,20 @@ button:hover, .btn:hover {
 
 /* --- Mensagens e Respostas --- */
 .resposta, .resposta_nome {
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     color: #000000;
     font-weight: bold;
     margin-top: 15px;
     background-color: #86838C;
     padding: 10px;
     border-radius: 8px;
-    display: inline-block;
+    display: block;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+.resposta:empty {
+    display: none;
 }
 
 /* --- Tabelas Convencionais --- */
@@ -69,6 +77,8 @@ table {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
     border-radius: 8px;
     overflow: hidden;
+    width: 100%;
+    max-width: 1200px;
 }
 
 th {
@@ -85,7 +95,7 @@ th, td {
 }
 
 /* --- Seções e Cards do Sistema --- */
-#secao_login, .card {
+#secao_login, #secao_usuario_logado, .card {
     background-color: #86838C;
     border: 3px solid #5E3217;
     border-radius: 16px;
@@ -93,17 +103,23 @@ th, td {
     color: #000000;
     font-family: 'Segoe UI', sans-serif;
     margin: 20px auto;
+    width: 100%;
     max-width: 450px;
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
 }
 
 .card h2 {
     color: #000000;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     margin-bottom: 16px;
     padding-bottom: 8px;
     text-align: center;
     border-bottom: 2px solid #393222;
+}
+
+.card p {
+    margin-bottom: 6px;
+    word-wrap: break-word;
 }
 
 /* Imagem para Cards de Produtos */
@@ -116,15 +132,21 @@ th, td {
     margin-bottom: 12px;
 }
 
-/* --- Container de Cards --- */
+/* --- Container de Cards (Desktop 1366x768px -> até 3/4 colunas) --- */
 .card-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 20px;
     justify-content: center;
-    max-width: 1000px;
+    width: 100%;
+    max-width: 1280px;
     margin: 20px auto;
     padding: 12px;
+}
+
+.card-container .card {
+    margin: 0;
+    max-width: 100%;
 }
 
 /* --- Exibição Interna do Card como Tabela --- */
@@ -155,4 +177,49 @@ th, td {
     padding: 6px 4px;
     text-align: right;
     width: 60%;
+}
+
+/* =========================================================
+   RESPONSIVIDADE - CELULAR (Padrão 390x844px e <= 480px)
+   ========================================================= */
+@media (max-width: 480px) {
+    #secao_login, #secao_usuario_logado, .card {
+        padding: 16px 12px;
+        margin: 12px auto;
+        border-radius: 12px;
+    }
+
+    .card h2 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+    }
+
+    label {
+        font-size: 1rem;
+    }
+
+    input, select {
+        width: 100%;
+        max-width: 100%;
+        font-size: 1rem;
+        padding: 10px 8px;
+    }
+
+    button, .btn {
+        width: 100%;
+        min-width: unset;
+        font-size: 1rem;
+        padding: 12px 14px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 6px 0;
+    }
+
+    .resposta, .resposta_nome {
+        font-size: 0.95rem;
+        padding: 8px;
+    }
 }
