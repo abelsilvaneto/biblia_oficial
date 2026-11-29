@@ -1,3 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+    /* Paleta inspirada em pinturas bíblicas clássicas e livros antigos */
+    --bg-body: #F3ECE0;            /* Pergaminho envelhecido */
+    --bg-surface: #FCF9F2;         /* Papel marfim de livro */
+    --bg-surface-alt: #F6EFE2;     /* Tom creme suave */
+    --bg-header: #1E1611;          /* Sépia profundo / claro-escuro barroco */
+    --bg-header-soft: #2D211A;     /* Madeira escura de estante */
+    --text-primary: #241A13;       /* Tinta sépia escura */
+    --text-secondary: #5C4B3E;     /* Marrom literário suave */
+    --text-muted: #7C6A5B;
+    --border-color: #DDD0BA;       /* Borda de página clássica */
+    --border-strong: #C5B293;
+
+    /* Cores de destaque das pinturas */
+    --gold: #B88E44;               /* Ouro envelhecido / luz dourada */
+    --gold-hover: #9B7432;
+    --gold-light: #DFC184;
+    --gold-soft: #F3E8D0;
+
+    --crimson: #7B2821;            /* Carmesim / vermelho veneziano dos mantos */
+    --crimson-hover: #5E1D17;
+    --crimson-soft: #F8EAE8;
+
+    --olive: #3F5243;              /* Verde-oliva clássico das paisagens */
+    --olive-hover: #2F3E32;
+    --olive-soft: #EBF2EC;
+
+    --shadow-sm: 0 2px 6px rgba(36, 26, 19, 0.06);
+    --shadow-md: 0 8px 24px rgba(36, 26, 19, 0.09);
+    --shadow-lg: 0 14px 32px rgba(36, 26, 19, 0.14);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,70 +45,488 @@
 }
 
 body {
-    background-color: #19241C;
-    font-family: 'Segoe UI', sans-serif;
-    color: #000000;
+    background-color: var(--bg-body);
+    background-image: radial-gradient(circle at top center, #FAF6EE 0%, #F3ECE0 58%, #EAE0CE 100%);
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
-header {
-    background-color: #393222;
-    border-bottom: 4px solid #5E3217;
+/* --- Oculta funções exclusivas de Admin para visitantes e usuários comuns --- */
+body:not(.is-admin) [data-admin-only="true"] {
+    display: none !important;
 }
 
-nav {
-    padding: 16px 8px;
-    text-align: center;
+/* --- Barra Superior Clássica --- */
+header, .topbar {
+    background-color: var(--bg-header);
+    background-image: linear-gradient(180deg, #251B15 0%, #1B130E 100%);
+    color: #F7F1E5;
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 4px 16px rgba(20, 13, 9, 0.28);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-nav a {
+.topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     text-decoration: none;
-    font-size: 1.1rem;
-    font-family: 'Segoe UI', sans-serif;
-    color: #000000;
-    background-color: #8F7542;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-weight: bold;
-    display: inline-block;
-    margin: 4px 2px;
-    transition: background-color 0.4s ease, transform 0.2s;
+    color: #F7F1E5;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.45rem;
+    letter-spacing: 0.03em;
 }
 
-nav a:hover {
-    background-color: #86838C;
-    color: #000000;
-    transform: translateY(-2px);
+.brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-light);
+    background: radial-gradient(circle at 30% 30%, #3E2C20, #1A120D);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    flex-shrink: 0;
+    overflow: hidden;
+    padding: 4px;
+    box-shadow: inset 0 0 8px rgba(184, 142, 68, 0.25);
 }
 
-.titulo_menu {
-    color: #ffffff; 
-    font-family: 'Segoe UI', sans-serif;
-    font-size: 1.2rem; 
-    font-weight: bold;
-    margin-right: 8px;
-    display: inline-block;
+.brand-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
-main, footer {
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-back-btn {
+    text-decoration: none;
+    color: #F3E8D0;
+    background-color: var(--bg-header-soft);
+    border: 1px solid rgba(223, 193, 132, 0.35);
+    padding: 7px 15px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: all 0.22s ease;
+}
+
+.nav-back-btn:hover {
+    background-color: var(--gold);
+    border-color: var(--gold-light);
+    color: #1A120D;
+}
+
+.user-pill {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #D8C9B4;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.user-pill.online {
+    color: #D4E6D7;
+    background-color: rgba(63, 82, 67, 0.45);
+    border-color: rgba(154, 189, 161, 0.35);
+}
+
+.user-pill.admin-pill {
+    color: var(--gold-light);
+    background-color: rgba(184, 142, 68, 0.2);
+    border-color: rgba(223, 193, 132, 0.5);
+}
+
+/* --- Área Principal --- */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 36px 24px 56px;
     text-align: center;
-    color: #000000;
-    padding: 20px;
 }
 
 h1 {
-    font-size: 2.8rem;
-    color: #8F7542;
+    font-family: var(--font-display);
+    font-size: 2.55rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+    line-height: 1.15;
     margin-bottom: 10px;
 }
 
+.page-subtitle {
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: 640px;
+    margin: 0 auto 28px;
+}
+
+.ornament-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 10px auto 28px;
+    max-width: 320px;
+    color: var(--gold);
+    font-size: 1rem;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
 h2 {
-    font-size: 2rem;
-    color: #000000;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
 }
 
 hr {
     border: 0;
-    height: 2px;
-    background-color: #5E3217;
-    margin-top: 15px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+    margin: 26px 0;
+}
+
+/* --- Painel Literário de Módulos (index.html) --- */
+.dashboard-section-title {
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 40px 0 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-section-title::before {
+    content: "❧";
+    color: var(--gold);
+    font-size: 1.25rem;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 20px;
+    text-align: left;
+}
+
+.module-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.module-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+    border-top-color: var(--crimson);
+}
+
+.module-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.module-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.module-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--crimson);
+    background-color: var(--crimson-soft);
+    border: 1px solid rgba(123, 40, 33, 0.18);
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.module-tag.tag-admin {
+    color: #6B4F1D;
+    background-color: var(--gold-soft);
+    border-color: rgba(184, 142, 68, 0.4);
+}
+
+.module-desc {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-top: -4px;
+}
+
+.module-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.module-links a {
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-color);
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+}
+
+.module-links a:hover {
+    background-color: var(--bg-header);
+    border-color: var(--gold);
+    color: var(--gold-light);
+}
+
+.module-links a.link-danger:hover {
+    background-color: var(--crimson);
+    border-color: var(--crimson);
+    color: #FFFFFF;
+}
+
+/* --- Aviso de Acesso Restrito (Subpáginas Admin) --- */
+.acesso-restrito-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--crimson);
+    border-radius: var(--radius-md);
+    padding: 36px 28px;
+    max-width: 520px;
+    margin: 40px auto;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.acesso-restrito-card h2 {
+    color: var(--crimson);
+    margin-bottom: 12px;
+}
+
+.acesso-restrito-card p {
+    color: var(--text-secondary);
+    margin-bottom: 22px;
+}
+
+.acesso-restrito-card a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--bg-header);
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.acesso-restrito-card a:hover {
+    background-color: var(--gold);
+    color: #1A120D;
+}
+
+/* --- Rodapé Literário (Footer) --- */
+.site-footer {
+    width: 100%;
+    background-color: var(--bg-header);
+    background-image: linear-gradient(180deg, #221913 0%, #16100C 100%);
+    color: #E7DAC6;
+    border-top: 2px solid var(--gold);
+    margin-top: auto;
+}
+
+.footer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 24px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: left;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-brand strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+}
+
+.footer-brand span {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #BDAE99;
+}
+
+.footer-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+}
+
+.footer-contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #F3E8D0;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.footer-contact-item:hover {
+    color: var(--gold-light);
+}
+
+.footer-contact-label {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.footer-bottom {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 24px 18px;
+    border-top: 1px solid rgba(223, 193, 132, 0.16);
+    text-align: center;
+    font-size: 0.8rem;
+    color: #A69580;
+}
+
+/* =========================================================
+   RESPONSIVIDADE - CELULAR (Padrão 390x844px e <= 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+    .topbar-inner {
+        padding: 12px 14px;
+    }
+
+    .brand {
+        font-size: 1.18rem;
+    }
+
+    .brand-badge {
+        width: 32px;
+        height: 32px;
+        font-size: 1.05rem;
+    }
+
+    .user-pill {
+        display: none;
+    }
+
+    main {
+        padding: 24px 14px 40px;
+    }
+
+    h1 {
+        font-size: 1.95rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.94rem;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-section-title {
+        font-size: 1.4rem;
+    }
+
+    .modules-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .module-card {
+        padding: 18px 16px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 16px 16px;
+    }
+
+    .footer-contacts {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
 }

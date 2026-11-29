@@ -7,82 +7,155 @@
     <link rel="stylesheet" href="./css/style_cad.css">
     <script src="./js/config.js"></script>
     <script src="./js/login.js" defer></script>
-    <title>Sistema de Gerenciamento</title>
+    <link rel="icon" type="image/png" href="./img/favicon.png">
+    <link rel="apple-touch-icon" href="./img/favicon.png">
+    <title>O Saber — Sistema de Gerenciamento</title>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="./index.html">Home</a><br><br>
-
-            <span class="titulo_menu">Usuários</span>&emsp;
-            <a href="./html/usuario_cadastrar.html">Cadastrar</a>&emsp;
-            <a href="./html/usuario_listar.html">Listar</a>&emsp;
-            <a href="./html/usuario_consultar.html">Consultar</a>&emsp;
-            <a href="./html/usuario_atualizar.html">Atualizar</a>&emsp;
-            <a href="./html/usuario_apagar.html">Apagar</a><br><br>
-
-            <span class="titulo_menu">Categorias</span>&emsp;
-            <a href="./html/categoria_cadastrar.html">Cadastrar</a>&emsp;
-            <a href="./html/categoria_listar.html">Listar</a>&emsp;
-            <a href="./html/categoria_consultar.html">Consultar</a>&emsp;
-            <a href="./html/categoria_atualizar.html">Atualizar</a>&emsp;
-            <a href="./html/categoria_apagar.html">Apagar</a><br><br>
-
-            <span class="titulo_menu">Produtos</span>&emsp;
-            <a href="./html/produto_cadastrar.html">Cadastrar</a>&emsp;
-            <a href="./html/produto_listar.html">Listar</a>&emsp;
-            <a href="./html/produto_consultar.html">Consultar</a>&emsp;
-            <a href="./html/produto_atualizar.html">Atualizar</a>&emsp;
-            <a href="./html/produto_apagar.html">Apagar</a><br><br>
-
-            <span class="titulo_menu">Estoque</span>&emsp;
-            <a href="./html/estoque_cadastrar.html">Cadastrar</a>&emsp;
-            <a href="./html/estoque_listar.html">Listar</a>&emsp;
-            <a href="./html/estoque_consultar.html">Consultar</a>&emsp;
-            <a href="./html/estoque_atualizar.html">Atualizar</a>&emsp;
-            <a href="./html/estoque_apagar.html">Apagar</a><br><br>
-
-            <span class="titulo_menu">Pedidos</span>&emsp;
-            <a href="./html/pedido_cadastrar.html">Cadastrar</a>&emsp;
-            <a href="./html/pedido_listar.html">Listar</a>&emsp;
-            <a href="./html/pedido_consultar.html">Consultar</a>&emsp;
-            <a href="./html/pedido_atualizar.html">Atualizar</a>&emsp;
-            <a href="./html/pedido_apagar.html">Apagar</a><br><br>
-
-            <span class="titulo_menu">Itens do Pedido</span>&emsp;
-            <a href="./html/item_pedido_cadastrar.html">Cadastrar</a>&emsp;
-            <a href="./html/item_pedido_listar.html">Listar</a>&emsp;
-            <a href="./html/item_pedido_consultar.html">Consultar</a>&emsp;
-            <a href="./html/item_pedido_atualizar.html">Atualizar</a>&emsp;
-            <a href="./html/item_pedido_apagar.html">Apagar</a><br><br>
-
-            <span class="titulo_menu">Entregas</span>&emsp;
-            <a href="./html/entrega_cadastrar.html">Cadastrar</a>&emsp;
-            <a href="./html/entrega_listar.html">Listar</a>&emsp;
-            <a href="./html/entrega_consultar.html">Consultar</a>&emsp;
-            <a href="./html/entrega_atualizar.html">Atualizar</a>&emsp;
-            <a href="./html/entrega_apagar.html">Apagar</a><br><br>
-            <hr>
-        </nav>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="./index.html" class="brand">
+                <span class="brand-badge"><img src="./img/favicon.png" alt="O Saber" class="brand-logo"></span>
+                <span>O Saber</span>
+            </a>
+            <div class="topbar-actions">
+                <span id="header-user-pill" class="user-pill">Visitante</span>
+                <a href="#modulos" class="nav-back-btn">Acervo</a>
+            </div>
+        </div>
     </header>
+
     <main>
-        <h1>Sistema de Gerenciamento</h1>
-        <br><br>
+        <h1>O Saber</h1>
+        <p class="page-subtitle">Obras clássicas, traduções, coleções, pedidos e curadoria literária.</p>
+        <div class="ornament-divider">✦</div>
+
         <section id="secao_login">
-            <h2>Acesso ao Sistema</h2>
-            <br>
+            <h2>Acesso à Livraria</h2>
             <form id="form-login">
-                <label for="email">Email:</label><br>
-                <input type="email" id="email" required><br><br>
-                <label for="senha">Senha:</label><br>
-                <input type="password" id="senha" required><br><br>
-                <button type="submit" id="btn_login">Login</button><br><br>
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="leitor@livraria.com" required>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="Digite sua senha" required>
+
+                <button type="submit" id="btn_login">Entrar no Acervo</button>
             </form>
             <div id="resposta"></div>
         </section>
+
         <section id="secao_usuario_logado" style="display: none;">
-            <h2 id="mensagem_boas_vindas">Seja bem vindo!</h2><br><br>
-            <button id="btn_logout">Logout / Sair</button>
+            <h2 id="mensagem_boas_vindas">Seja bem-vindo!</h2>
+            <button id="btn_logout">Encerrar Sessão</button>
+        </section>
+
+        <h2 id="modulos" class="dashboard-section-title">Seções da Livraria</h2>
+
+        <section class="modules-grid">
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-title">Obras &amp; Produtos</span>
+                    <span class="module-tag">Catálogo</span>
+                </div>
+                <p class="module-desc">Títulos, traduções, edições e capas do acervo.</p>
+                <div class="module-links">
+                    <a href="./html/produto_listar.html">Listar</a>
+                    <a href="./html/produto_consultar.html">Consultar</a>
+                    <a href="./html/produto_cadastrar.html" data-admin-only="true">Cadastrar</a>
+                    <a href="./html/produto_atualizar.html" data-admin-only="true">Atualizar</a>
+                    <a href="./html/produto_apagar.html" class="link-danger" data-admin-only="true">Apagar</a>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-title">Categorias</span>
+                    <span class="module-tag">Estantes</span>
+                </div>
+                <p class="module-desc">Gêneros, coleções e classificação das obras.</p>
+                <div class="module-links">
+                    <a href="./html/categoria_listar.html">Listar</a>
+                    <a href="./html/categoria_consultar.html">Consultar</a>
+                    <a href="./html/categoria_cadastrar.html" data-admin-only="true">Cadastrar</a>
+                    <a href="./html/categoria_atualizar.html" data-admin-only="true">Atualizar</a>
+                    <a href="./html/categoria_apagar.html" class="link-danger" data-admin-only="true">Apagar</a>
+                </div>
+            </div>
+
+            <div class="module-card" data-admin-only="true">
+                <div class="module-header">
+                    <span class="module-title">Estoque</span>
+                    <span class="module-tag tag-admin">Admin</span>
+                </div>
+                <p class="module-desc">Controle de exemplares disponíveis na livraria.</p>
+                <div class="module-links">
+                    <a href="./html/estoque_cadastrar.html">Cadastrar</a>
+                    <a href="./html/estoque_listar.html">Listar</a>
+                    <a href="./html/estoque_consultar.html">Consultar</a>
+                    <a href="./html/estoque_atualizar.html">Atualizar</a>
+                    <a href="./html/estoque_apagar.html" class="link-danger">Apagar</a>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-title">Leitores &amp; Usuários</span>
+                    <span class="module-tag">Contas</span>
+                </div>
+                <p class="module-desc">Cadastro de leitores e gestão administrativa.</p>
+                <div class="module-links">
+                    <a href="./html/usuario_cadastrar.html">Criar Conta</a>
+                    <a href="./html/usuario_listar.html" data-admin-only="true">Listar</a>
+                    <a href="./html/usuario_consultar.html" data-admin-only="true">Consultar</a>
+                    <a href="./html/usuario_atualizar.html" data-admin-only="true">Atualizar</a>
+                    <a href="./html/usuario_apagar.html" class="link-danger" data-admin-only="true">Apagar</a>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-title">Pedidos</span>
+                    <span class="module-tag">Vendas</span>
+                </div>
+                <p class="module-desc">Registro e acompanhamento de compras.</p>
+                <div class="module-links">
+                    <a href="./html/pedido_cadastrar.html">Cadastrar</a>
+                    <a href="./html/pedido_listar.html">Listar</a>
+                    <a href="./html/pedido_consultar.html">Consultar</a>
+                    <a href="./html/pedido_atualizar.html" data-admin-only="true">Atualizar</a>
+                    <a href="./html/pedido_apagar.html" class="link-danger" data-admin-only="true">Apagar</a>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-title">Itens do Pedido</span>
+                    <span class="module-tag">Vendas</span>
+                </div>
+                <p class="module-desc">Exemplares e valores unitários de cada pedido.</p>
+                <div class="module-links">
+                    <a href="./html/item_pedido_cadastrar.html">Cadastrar</a>
+                    <a href="./html/item_pedido_listar.html">Listar</a>
+                    <a href="./html/item_pedido_consultar.html">Consultar</a>
+                    <a href="./html/item_pedido_atualizar.html" data-admin-only="true">Atualizar</a>
+                    <a href="./html/item_pedido_apagar.html" class="link-danger" data-admin-only="true">Apagar</a>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-title">Entregas</span>
+                    <span class="module-tag">Envios</span>
+                </div>
+                <p class="module-desc">Endereços, CEP automático e status de remessa.</p>
+                <div class="module-links">
+                    <a href="./html/entrega_cadastrar.html">Cadastrar</a>
+                    <a href="./html/entrega_listar.html">Listar</a>
+                    <a href="./html/entrega_consultar.html">Consultar</a>
+                    <a href="./html/entrega_atualizar.html" data-admin-only="true">Atualizar</a>
+                    <a href="./html/entrega_apagar.html" class="link-danger" data-admin-only="true">Apagar</a>
+                </div>
+            </div>
         </section>
     </main>
 </body>

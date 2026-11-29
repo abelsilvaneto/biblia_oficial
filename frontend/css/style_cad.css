@@ -1,182 +1,271 @@
-/* --- Formulários e Elementos de Entrada --- */
-input, select {
-    background-color: #86838C;
-    border: 2px solid #393222;
-    border-radius: 12px;
-    text-align: center;
-    padding: 10px 12px;
-    color: #000000;
-    font-family: 'Segoe UI', sans-serif;
-    font-weight: bold;
+/* --- Cards de Formulário, Login e Sessão (Estilo Ficha Literária) --- */
+#secao_login, #secao_usuario_logado, .card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius-md);
+    padding: 30px 28px;
+    color: var(--text-primary);
+    margin: 22px auto;
     width: 100%;
-    max-width: 340px;
-    font-size: 1.05rem;
-    outline: none;
+    max-width: 490px;
+    box-shadow: var(--shadow-md);
+    text-align: left;
+    position: relative;
 }
 
-input:focus, select:focus {
-    border-color: #8F7542;
-    background-color: #ffffff;
+#secao_usuario_logado {
+    text-align: center;
+    max-width: 520px;
+    border-top: 4px solid var(--olive);
+}
+
+#secao_usuario_logado h2 {
+    margin-bottom: 20px;
+}
+
+#secao_login h2, .card h2 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+}
+
+/* --- Formulários Refinados --- */
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+form br {
+    display: none;
 }
 
 label {
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: #000000;
-    display: inline-block;
-    margin-bottom: 4px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-top: 14px;
+    margin-bottom: 6px;
+    display: block;
+    letter-spacing: 0.01em;
 }
 
-/* --- Botões Brancos --- */
+form label:first-of-type {
+    margin-top: 0;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background-color: #FFFDF8;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    text-align: left;
+}
+
+input::placeholder {
+    color: #A2917D;
+    font-style: italic;
+}
+
+input:focus, select:focus {
+    background-color: #FFFFFF;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 142, 68, 0.2);
+}
+
+/* --- Botões Clássicos (Carmesim / Sépia / Ouro) --- */
 button, .btn {
     cursor: pointer;
-    background-color: #ffffff;
-    color: #000000;
-    border: 2px solid #393222;
-    border-radius: 12px;
-    padding: 10px 18px;
-    font-family: 'Segoe UI', sans-serif;
-    font-size: 1.05rem;
-    font-weight: bold;
-    min-width: 180px;
-    max-width: 100%;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--crimson);
+    color: #FCF9F2;
+    border: 1px solid #5E1D17;
+    border-radius: var(--radius-sm);
+    padding: 12px 22px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    min-width: 170px;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 10px rgba(123, 40, 33, 0.22);
+}
+
+form button, form .btn {
+    width: 100%;
+    margin-top: 22px;
 }
 
 button:hover, .btn:hover {
-    background-color: #86838C;
-    color: #000000;
-    border-color: #5E3217;
+    background-color: var(--crimson-hover);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(123, 40, 33, 0.28);
 }
 
-/* --- Mensagens e Respostas --- */
-.resposta, .resposta_nome {
-    font-size: 1.05rem;
-    color: #000000;
-    font-weight: bold;
-    margin-top: 15px;
-    background-color: #86838C;
-    padding: 10px;
-    border-radius: 8px;
-    display: block;
-    width: 100%;
+button:active, .btn:active {
+    transform: translateY(0);
+}
+
+/* Botão de Listagem em tom Sépia + Ouro */
+#btn_listar {
+    background-color: var(--bg-header);
+    border-color: var(--gold);
+    color: var(--gold-light);
+    margin: 12px 0 26px;
+    box-shadow: 0 3px 10px rgba(30, 22, 17, 0.22);
+}
+
+#btn_listar:hover {
+    background-color: #2F221A;
+    color: #FFFFFF;
+}
+
+/* Botões Destrutivos / Logout */
+#btn_apagar, #btn_logout {
+    background-color: #6B1E18;
+    border-color: #4D140F;
+}
+
+#btn_apagar:hover, #btn_logout:hover {
+    background-color: #521510;
+}
+
+/* --- Alertas e Respostas --- */
+.resposta, #resposta:not(.card-container) {
+    margin-top: 18px;
+    font-size: 0.94rem;
+    line-height: 1.55;
     word-wrap: break-word;
 }
 
-.resposta:empty {
+.resposta:empty, #resposta:empty {
     display: none;
+}
+
+.resposta p, #resposta:not(.card-container) p {
+    margin-bottom: 6px;
+}
+
+.alerta {
+    padding: 12px 15px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.92rem;
+    border-left: 4px solid;
+}
+
+.alerta-sucesso {
+    background-color: var(--olive-soft);
+    color: #243828;
+    border-color: var(--olive);
+}
+
+.alerta-erro {
+    background-color: var(--crimson-soft);
+    color: #6F1D17;
+    border-color: var(--crimson);
+}
+
+/* --- Container de Cards (Catálogo e Listagens) --- */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px;
+    width: 100%;
+    margin: 8px auto 24px;
+    text-align: left;
+}
+
+.card-container .card {
+    margin: 0;
+    max-width: 100%;
+    padding: 22px;
+    border-top: 3px solid var(--gold);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-top-color 0.22s ease;
+}
+
+.card-container .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-top-color: var(--crimson);
+}
+
+.card p {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border-color);
+    margin-bottom: 0;
+    word-wrap: break-word;
+}
+
+.card p:last-child {
+    border-bottom: none;
+}
+
+.card p strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* --- Capas / Imagens nos Cards de Produtos --- */
+.card img, .card-imagem {
+    display: block;
+    width: 100%;
+    max-width: 100% !important;
+    height: 210px;
+    object-fit: cover;
+    border-radius: var(--radius-sm) !important;
+    border: 2px solid var(--border-color);
+    margin-bottom: 14px;
+    background-color: var(--bg-surface-alt);
+    box-shadow: 0 4px 12px rgba(36, 26, 19, 0.12);
 }
 
 /* --- Tabelas Convencionais --- */
 table {
     margin: 20px auto;
     border-collapse: collapse;
-    font-family: 'Segoe UI', sans-serif;
-    background-color: #86838C;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-    border-radius: 8px;
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-md);
     overflow: hidden;
     width: 100%;
-    max-width: 1200px;
+    border: 1px solid var(--border-color);
 }
 
 th {
-    font-weight: bold;
-    background-color: #8F7542;
-    color: #000000;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: var(--gold-soft);
+    color: var(--text-primary);
 }
 
 th, td {
-    border: 2px solid #393222;
+    border-bottom: 1px solid var(--border-color);
     padding: 12px 16px;
-    text-align: center;
-    color: #000000;
-}
-
-/* --- Seções e Cards do Sistema --- */
-#secao_login, #secao_usuario_logado, .card {
-    background-color: #86838C;
-    border: 3px solid #5E3217;
-    border-radius: 16px;
-    padding: 20px;
-    color: #000000;
-    font-family: 'Segoe UI', sans-serif;
-    margin: 20px auto;
-    width: 100%;
-    max-width: 450px;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
-}
-
-.card h2 {
-    color: #000000;
-    font-size: 1.5rem;
-    margin-bottom: 16px;
-    padding-bottom: 8px;
-    text-align: center;
-    border-bottom: 2px solid #393222;
-}
-
-.card p {
-    margin-bottom: 6px;
-    word-wrap: break-word;
-}
-
-/* Imagem para Cards de Produtos */
-.card img, .card-imagem {
-    width: 100%;
-    max-height: 200px;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 2px solid #393222;
-    margin-bottom: 12px;
-}
-
-/* --- Container de Cards (Desktop 1366x768px -> até 3/4 colunas) --- */
-.card-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 20px;
-    justify-content: center;
-    width: 100%;
-    max-width: 1280px;
-    margin: 20px auto;
-    padding: 12px;
-}
-
-.card-container .card {
-    margin: 0;
-    max-width: 100%;
-}
-
-/* --- Exibição Interna do Card como Tabela --- */
-.card-tabela {
-    display: table;
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-}
-
-.card-linha {
-    display: table-row;
-    border-bottom: 1px solid #393222;
-}
-
-.card-celula-titulo {
-    display: table-cell;
-    font-weight: bold;
-    color: #000000;
-    padding: 6px 4px;
     text-align: left;
-    width: 40%;
-}
-
-.card-celula-valor {
-    display: table-cell;
-    color: #000000;
-    padding: 6px 4px;
-    text-align: right;
-    width: 60%;
+    color: var(--text-primary);
 }
 
 /* =========================================================
@@ -184,42 +273,29 @@ th, td {
    ========================================================= */
 @media (max-width: 480px) {
     #secao_login, #secao_usuario_logado, .card {
-        padding: 16px 12px;
+        padding: 22px 16px;
         margin: 12px auto;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
     }
 
-    .card h2 {
-        font-size: 1.3rem;
-        margin-bottom: 12px;
-    }
-
-    label {
-        font-size: 1rem;
+    #secao_login h2, .card h2 {
+        font-size: 1.5rem;
+        margin-bottom: 16px;
     }
 
     input, select {
-        width: 100%;
-        max-width: 100%;
         font-size: 1rem;
-        padding: 10px 8px;
+        padding: 11px 12px;
     }
 
     button, .btn {
         width: 100%;
         min-width: unset;
-        font-size: 1rem;
-        padding: 12px 14px;
+        padding: 12px 16px;
     }
 
     .card-container {
         grid-template-columns: 1fr;
-        gap: 14px;
-        padding: 6px 0;
-    }
-
-    .resposta, .resposta_nome {
-        font-size: 0.95rem;
-        padding: 8px;
+        gap: 16px;
     }
 }
