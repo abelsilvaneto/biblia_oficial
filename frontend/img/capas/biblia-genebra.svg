@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="440" viewBox="0 0 320 440">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#241913"/>
+      <stop offset="100%" stop-color="#120C09"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B88E44"/>
+      <stop offset="50%" stop-color="#F5DFAC"/>
+      <stop offset="100%" stop-color="#B88E44"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa e lombada -->
+  <rect width="320" height="440" rx="10" fill="url(#bg)"/>
+  <rect x="0" y="0" width="22" height="440" fill="#0D0907" opacity="0.55"/>
+  <line x1="22" y1="0" x2="22" y2="440" stroke="#B88E44" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Moldura ornamental -->
+  <rect x="36" y="24" width="260" height="392" rx="6" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="44" y="32" width="244" height="376" rx="4" fill="none" stroke="#B88E44" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.7"/>
+
+  <!-- Ornamento superior -->
+  <text x="166" y="76" text-anchor="middle" fill="url(#gold)" font-family="Georgia, serif" font-size="22">✦ ❧ ✦</text>
+
+  <!-- Título -->
+  <text x="166" y="155" text-anchor="middle" fill="url(#gold)" font-family="Georgia, serif" font-weight="bold" font-size="23" letter-spacing="1.5">BÍBLIA DE ESTUDO</text>
+  <text x="166" y="188" text-anchor="middle" fill="url(#gold)" font-family="Georgia, serif" font-weight="bold" font-size="23" letter-spacing="1.5">DE GENEBRA</text>
+
+  <!-- Divisor central -->
+  <line x1="86" y1="220" x2="246" y2="220" stroke="url(#gold)" stroke-width="1.5"/>
+  <circle cx="166" cy="220" r="4" fill="#B88E44"/>
+
+  <!-- Subtítulo -->
+  <text x="166" y="255" text-anchor="middle" fill="#E8DCC8" font-family="Georgia, serif" font-style="italic" font-size="14">ARA • Edição Comentada</text>
+
+  <!-- Selo O Saber -->
+  <text x="166" y="365" text-anchor="middle" fill="#B88E44" font-family="Georgia, serif" font-size="12" letter-spacing="3">LIVRARIA O SABER</text>
+  <text x="166" y="386" text-anchor="middle" fill="#B88E44" font-family="Georgia, serif" font-size="14" opacity="0.8">✦</text>
+</svg>

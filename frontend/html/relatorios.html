@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios Gerenciais — O Saber</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style_cad.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/relatorios.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Relatórios Gerenciais</h1>
+        <p class="page-subtitle">Indicadores financeiros, faturamento mensal e desempenho de vendas por estante literária.</p>
+        <div class="ornament-divider">✦</div>
+
+        <div id="mensagem-relatorios" class="resposta" style="max-width: 1080px; margin: 0 auto 20px;"></div>
+
+        <!-- Barra de Controles e Filtros -->
+        <section class="relatorios-toolbar">
+            <div class="relatorios-filtros">
+                <div>
+                    <label for="filtro-ano" style="margin-top: 0;">Ano de Referência</label>
+                    <select id="filtro-ano">
+                        <option value="TODOS">Todos os Períodos</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="filtro-metrica-cat" style="margin-top: 0;">Métrica por Categoria</label>
+                    <select id="filtro-metrica-cat">
+                        <option value="receita">Receita Total (R$)</option>
+                        <option value="quantidade">Exemplares Vendidos (un.)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="relatorios-acoes">
+                <button type="button" id="btn-atualizar-relatorios" class="btn">
+                    ↻ Atualizar Dados Reais
+                </button>
+                <button type="button" id="btn-toggle-demo" class="btn btn-secundario-relatorio">
+                    📊 Simular Histórico (Demo)
+                </button>
+            </div>
+        </section>
+
+        <!-- Cartões de KPIs Resumidos -->
+        <section class="kpis-grid" id="kpis-container">
+            <div class="kpi-card">
+                <span class="kpi-label">Faturamento Total</span>
+                <strong class="kpi-valor" id="kpi-faturamento">R$ 0,00</strong>
+                <span class="kpi-sub" id="kpi-origem-dados">Base de dados real</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Pedidos Realizados</span>
+                <strong class="kpi-valor" id="kpi-pedidos">0</strong>
+                <span class="kpi-sub">Vendas registradas</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Ticket Médio</span>
+                <strong class="kpi-valor" id="kpi-ticket">R$ 0,00</strong>
+                <span class="kpi-sub">Valor médio por pedido</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Categoria Líder</span>
+                <strong class="kpi-valor" id="kpi-categoria-lider" style="font-size: 1.35rem;">—</strong>
+                <span class="kpi-sub" id="kpi-categoria-lider-valor">R$ 0,00</span>
+            </div>
+        </section>
+
+        <!-- Grade dos 2 Gráficos Gerenciais (Chart.js) -->
+        <section class="relatorios-grid">
+            <!-- RELATÓRIO 1: Faturamento Mensal (Gráfico de Linhas) -->
+            <article class="relatorio-card">
+                <div class="relatorio-card-header">
+                    <div>
+                        <span class="module-tag">Relatório 01 • Linha</span>
+                        <h2>Faturamento Mensal</h2>
+                    </div>
+                    <span class="relatorio-periodo-badge" id="badge-periodo-mensal">Evolução Temporal</span>
+                </div>
+                <p class="relatorio-desc">Acompanhamento da receita bruta acumulada mês a mês com base nos pedidos finalizados.</p>
+                <div class="chart-wrapper">
+                    <canvas id="graficoFaturamentoMensal"></canvas>
+                </div>
+            </article>
+
+            <!-- RELATÓRIO 2: Vendas por Categoria (Gráfico de Colunas/Barras) -->
+            <article class="relatorio-card">
+                <div class="relatorio-card-header">
+                    <div>
+                        <span class="module-tag">Relatório 02 • Colunas</span>
+                        <h2>Vendas por Categoria</h2>
+                    </div>
+                    <span class="relatorio-periodo-badge" id="badge-metrica-cat">Receita (R$)</span>
+                </div>
+                <p class="relatorio-desc">Distribuição das vendas entre as estantes literárias a partir dos itens de pedido.</p>
+                <div class="chart-wrapper">
+                    <canvas id="graficoVendasCategoria"></canvas>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

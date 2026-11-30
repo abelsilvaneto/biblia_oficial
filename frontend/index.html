@@ -20,6 +20,12 @@
             </a>
             <div class="topbar-actions">
                 <span id="header-user-pill" class="user-pill">Visitante</span>
+                <a href="./html/produto_listar.html" class="nav-back-btn">Catálogo</a>
+                <a href="./html/pedido_listar.html" class="nav-back-btn">Movimentação de Vendas</a>
+                <a href="./html/produto_cadastrar.html" class="nav-back-btn" data-admin-only="true">Cadastrar Produto</a>
+                <a href="./html/carrinho.html" id="header-cart-btn" class="nav-cart-btn">
+                    🛒 Carrinho <span id="cart-badge" class="cart-badge">0</span>
+                </a>
                 <a href="#modulos" class="nav-back-btn">Acervo</a>
             </div>
         </div>
@@ -52,6 +58,29 @@
         <h2 id="modulos" class="dashboard-section-title">Seções da Livraria</h2>
 
         <section class="modules-grid">
+            <div class="module-card" data-admin-only="true">
+                <div class="module-header">
+                    <span class="module-title">Relatórios Gerenciais</span>
+                    <span class="module-tag tag-admin">Admin • BI</span>
+                </div>
+                <p class="module-desc">Gráficos interativos de faturamento mensal e vendas por categoria.</p>
+                <div class="module-links">
+                    <a href="./html/relatorios.html">Abrir Painel de Gráficos</a>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-header">
+                    <span class="module-title">Carrinho &amp; Checkout</span>
+                    <span class="module-tag">Loja</span>
+                </div>
+                <p class="module-desc">Cesta de compras, cálculo de frete, cupons, pagamento e recibo do pedido.</p>
+                <div class="module-links">
+                    <a href="./html/carrinho.html">Abrir Carrinho (<span data-cart-count>0</span>)</a>
+                    <a href="./html/produto_listar.html">Catálogo de Obras</a>
+                </div>
+            </div>
+
             <div class="module-card">
                 <div class="module-header">
                     <span class="module-title">Obras &amp; Produtos</span>

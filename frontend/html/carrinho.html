@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho &amp; Finalização de Compra — O Saber</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style_cad.css">
+    <script src="../js/config.js"></script>
+    <script src="../js/carrinho.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Finalização de Compra</h1>
+        <p class="page-subtitle">Revise suas obras, escolha o envio, aplique cupons promocionais e selecione a forma de pagamento.</p>
+        <div class="ornament-divider">✦</div>
+
+        <div id="mensagem-checkout" class="resposta" style="max-width: 960px; margin: 0 auto 20px;"></div>
+        <div id="recibo-pedido-container"></div>
+
+        <section id="secao-checkout-principal" class="carrinho-layout">
+            <!-- COLUNA ESQUERDA: ITENS DO CARRINHO + CUPOM -->
+            <div class="carrinho-painel">
+                <h2>1. Obras na Cesta</h2>
+
+                <div class="frete-progresso-box">
+                    <div id="frete-progresso-texto" class="frete-progresso-texto"></div>
+                    <div class="frete-progresso-barra">
+                        <div id="frete-progresso-fill" class="frete-progresso-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div id="lista-carrinho"></div>
+
+                <div id="bloco-cupom" class="cupom-box" style="display: none;">
+                    <label for="input-cupom">Cupom de Desconto</label>
+                    <div class="cupom-input-row">
+                        <input type="text" id="input-cupom" placeholder="Ex: SABER10">
+                        <button type="button" id="btn-aplicar-cupom" class="btn btn-cupom">Aplicar</button>
+                    </div>
+                    <div id="status-cupom" class="cupom-dicas">
+                        Cupons disponíveis para teste: <strong>SABER10</strong> (10% OFF), <strong>PRIMEIRACOMPRA</strong> (R$ 15 OFF) ou <strong>FRETEGRATIS</strong>.
+                    </div>
+                </div>
+
+                <div id="acoes-lista-carrinho" class="carrinho-rodape-lista" style="display: none;">
+                    <a href="./produto_listar.html" class="nav-back-btn" style="background-color: var(--bg-header); color: var(--gold-light);">
+                        ← Continuar Comprando
+                    </a>
+                    <button type="button" id="btn-limpar-carrinho" class="btn-remover-item">
+                        Esvaziar Cesta
+                    </button>
+                </div>
+            </div>
+
+            <!-- COLUNA DIREITA: ENDEREÇO + FRETE + PAGAMENTO + RESUMO -->
+            <div class="carrinho-painel">
+                <h2>2. Entrega &amp; Pagamento</h2>
+
+                <div id="aviso-login-checkout" class="alerta alerta-erro" style="display: none; margin-bottom: 16px;">
+                    Você precisa estar autenticado para concluir a compra.
+                    <a href="../index.html" style="color: inherit; font-weight: 700; text-decoration: underline;">Entrar na conta</a>.
+                </div>
+
+                <form id="form-checkout">
+                    <h3 class="checkout-subtitulo">Endereço de Entrega</h3>
+
+                    <label for="cep">CEP</label>
+                    <input type="text" id="cep" name="cep" maxlength="9" placeholder="00000-000" required>
+
+                    <label for="rua">Rua / Logradouro</label>
+                    <input type="text" id="rua" name="rua" required>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label for="numero">Número</label>
+                            <input type="text" id="numero" name="numero" required>
+                        </div>
+                        <div>
+                            <label for="complemento">Complemento (Opcional)</label>
+                            <input type="text" id="complemento" name="complemento" placeholder="Apto, Bloco...">
+                        </div>
+                    </div>
+
+                    <label for="bairro">Bairro</label>
+                    <input type="text" id="bairro" name="bairro" required>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label for="cidade">Cidade</label>
+                            <input type="text" id="cidade" name="cidade" required>
+                        </div>
+                        <div>
+                            <label for="estado">Estado (UF)</label>
+                            <input type="text" id="estado" name="estado" maxlength="2" placeholder="SC" required>
+                        </div>
+                    </div>
+
+                    <h3 class="checkout-subtitulo">Modalidade de Envio</h3>
+                    <div id="opcoes-frete" class="opcoes-selecao-lista"></div>
+
+                    <h3 class="checkout-subtitulo">Forma de Pagamento</h3>
+                    <div class="pagamento-tabs" id="pagamento-tabs">
+                        <button type="button" class="btn pagamento-tab-btn ativo" data-metodo="PIX">PIX (5% OFF)</button>
+                        <button type="button" class="btn pagamento-tab-btn" data-metodo="CARTAO">Cartão Crédito</button>
+                        <button type="button" class="btn pagamento-tab-btn" data-metodo="BOLETO">Boleto</button>
+                    </div>
+                    <div id="pagamento-detalhes" class="pagamento-detalhe-box"></div>
+
+                    <h3 class="checkout-subtitulo">Resumo Financeiro</h3>
+                    <div class="resumo-linha">
+                        <span>Subtotal (<strong id="resumo-qtd">0</strong> exemplar(es)):</span>
+                        <span id="resumo-subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="resumo-linha">
+                        <span>Frete (<span id="resumo-frete-nome">PAC</span>):</span>
+                        <span id="resumo-frete-valor">R$ 0,00</span>
+                    </div>
+                    <div id="linha-desconto-cupom" class="resumo-linha desconto" style="display: none;">
+                        <span>Desconto Cupom (<span id="resumo-cupom-nome"></span>):</span>
+                        <span id="resumo-cupom-valor">- R$ 0,00</span>
+                    </div>
+                    <div id="linha-desconto-pix" class="resumo-linha desconto" style="display: none;">
+                        <span>Desconto PIX (5%):</span>
+                        <span id="resumo-pix-valor">- R$ 0,00</span>
+                    </div>
+                    <div class="resumo-total">
+                        <span>Total a Pagar:</span>
+                        <span id="resumo-valor">R$ 0,00</span>
+                    </div>
+
+                    <button type="submit" id="btn-finalizar-compra" class="btn">
+                        Confirmar e Finalizar Pedido
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

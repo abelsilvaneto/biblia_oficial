@@ -1,7 +1,8 @@
 const API_URL = 'http://localhost:3000'
+const CHAVE_CARRINHO = 'osaber_carrinho_v1'
 
 // =========================================================
-// DADOS DO RODAPÉ — Edite aqui com seus dados reais
+// DADOS DO RODAPÉ
 // =========================================================
 const CONTATO_RODAPE = {
     email: 'abel_silva-neto@estudante.sesisenai.org.br',
@@ -15,6 +16,7 @@ const CONTATO_RODAPE = {
 // PÁGINAS EXCLUSIVAS DE ADMINISTRADOR (bloqueio de acesso direto)
 // =========================================================
 const PAGINAS_ADMIN = [
+    'relatorios.html',
     'produto_cadastrar.html',
     'produto_atualizar.html',
     'produto_apagar.html',
@@ -57,7 +59,45 @@ function mostrarMensagem(elemento, mensagem, erro = false) {
     elemento.innerHTML = `<div class="alerta ${erro ? 'alerta-erro' : 'alerta-sucesso'}">${mensagem}</div>`
 }
 
-// Decodifica o payload do token JWT (sem expor segredo) para ler tipo/role/perfil
+// =========================================================
+// VALIDAÇÃO MATEMÁTICA DE CPF (DÍGITOS VERIFICADORES REAIS)
+// =========================================================
+function validarCPFMatematicamente(cpfBruto) {
+    const cpf = String(cpfBruto || '').replace(/\D/g, '')
+    if (cpf.length !== 11) return false
+
+    // Rejeita sequências repetidas conhecidas (ex: 111.111.111-11)
+    if (/^(\d){10}$/.test(cpf)) return false
+
+    // Cálculo do 1º dígito verificador
+    let soma = 0
+    for (let i = 0; i < 9; i++) {
+        soma += parseInt(cpf.charAt(i), 10) * (10 - i)
+    }
+    let resto = (soma * 10) % 11
+    if (resto === 10 || resto === 11) resto = 0
+    if (resto !== parseInt(cpf.charAt(9), 10)) return false
+
+    // Cálculo do 2º dígito verificador
+    soma = 0
+    for (let i = 0; i < 10; i++) {
+        soma += parseInt(cpf.charAt(i), 10) * (11 - i)
+    }
+    resto = (soma * 10) % 11
+    if (resto === 10 || resto === 11) resto = 0
+    if (resto !== parseInt(cpf.charAt(10), 10)) return false
+
+    return true
+}
+
+function formatarCPF(valor) {
+    const digitos = String(valor || '').replace(/\D/g, '').slice(0, 11)
+    return digitos
+        .replace(/(\d{3})(\d)/, '$1.$2')
+        .replace(/(\d{3})(\d)/, '$1.$2')
+        .replace(/(\d{3})(\d{1,2})$/, '$1-$2')
+}
+
 function decodificarJwt(token) {
     try {
         const partes = token.split('.')
@@ -75,14 +115,156 @@ function decodificarJwt(token) {
     }
 }
 
-// Verifica se o usuário autenticado é ADMIN (via localStorage ou payload do JWT)
+function obterIdUsuarioLogado() {
+    const token = localStorage.getItem('token')
+    if (!token) return null
+    const payload = decodificarJwt(token)
+    return payload && payload.idUsuario ? Number(payload.idUsuario) : null
+}
+
+// =========================================================
+// SISTEMA DE CARRINHO (100% FRONTEND VIA LOCALSTORAGE)
+// =========================================================
+function obterCarrinho() {
+    try {
+        const dados = JSON.parse(localStorage.getItem(CHAVE_CARRINHO) || '[]')
+        return Array.isArray(dados) ? dados : []
+    } catch {
+        return []
+    }
+}
+
+function salvarCarrinho(itens) {
+    localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens))
+    atualizarBadgeCarrinho()
+    window.dispatchEvent(new CustomEvent('carrinhoAtualizado', { detail: itens }))
+}
+
+function contarItensCarrinho() {
+    return obterCarrinho().reduce((total, item) => total + Number(item.quantidade || 0), 0)
+}
+
+function calcularTotalCarrinho() {
+    return obterCarrinho().reduce((total, item) => total + (Number(item.preco) * Number(item.quantidade)), 0)
+}
+
+function adicionarAoCarrinho(produto, quantidade = 1, opcoes = {}) {
+    const { silencioso = false, estoqueMax = null } = opcoes
+    const qtd = Math.max(1, Number(quantidade) || 1)
+    const carrinho = obterCarrinho()
+    const idProd = Number(produto.codProduto)
+    const existente = carrinho.find(item => Number(item.codProduto) === idProd)
+
+    const limite = estoqueMax !== null ? Number(estoqueMax) : (existente?.estoqueMax ?? null)
+    const qtdAtual = existente ? Number(existente.quantidade) : 0
+    let novaQtd = qtdAtual + qtd
+
+    if (limite !== null && limite >= 0 && novaQtd > limite) {
+        novaQtd = limite
+        if (novaQtd <= qtdAtual) {
+            if (!silencioso) {
+                mostrarToastCarrinho(`Limite de estoque atingido (${limite} un.) para "${produto.titulo}".`)
+            }
+            return false
+        }
+    }
+
+    if (existente) {
+        existente.quantidade = novaQtd
+        existente.preco = Number(produto.preco)
+        existente.titulo = produto.titulo
+        existente.traducao = produto.traducao
+        existente.imagemUrl = produto.imagemUrl || existente.imagemUrl || ''
+        if (limite !== null) existente.estoqueMax = limite
+    } else {
+        carrinho.push({
+            codProduto: idProd,
+            titulo: produto.titulo,
+            traducao: produto.traducao || '',
+            preco: Number(produto.preco),
+            imagemUrl: produto.imagemUrl || '',
+            idCategoria: produto.idCategoria || null,
+            estoqueMax: limite,
+            quantidade: novaQtd
+        })
+    }
+
+    salvarCarrinho(carrinho)
+    if (!silencioso) {
+        mostrarToastCarrinho(`"${produto.titulo}" (${qtd}x) adicionado ao carrinho!`)
+    }
+    return true
+}
+
+function alterarQuantidadeCarrinho(codProduto, delta) {
+    const carrinho = obterCarrinho()
+    const index = carrinho.findIndex(item => Number(item.codProduto) === Number(codProduto))
+    if (index === -1) return
+
+    const item = carrinho[index]
+    const novaQtd = Number(item.quantidade) + Number(delta)
+
+    if (novaQtd <= 0) {
+        carrinho.splice(index, 1)
+    } else if (item.estoqueMax !== null && item.estoqueMax !== undefined && novaQtd > Number(item.estoqueMax)) {
+        mostrarToastCarrinho(`Máximo disponível em estoque: ${item.estoqueMax} unidade(s).`)
+        return
+    } else {
+        item.quantidade = novaQtd
+    }
+
+    salvarCarrinho(carrinho)
+}
+
+function removerDoCarrinho(codProduto) {
+    const filtrado = obterCarrinho().filter(item => Number(item.codProduto) !== Number(codProduto))
+    salvarCarrinho(filtrado)
+}
+
+function limparCarrinho() {
+    salvarCarrinho([])
+}
+
+function atualizarBadgeCarrinho() {
+    const total = contarItensCarrinho()
+    const badge = document.getElementById('cart-badge')
+    if (badge) {
+        badge.textContent = total
+    }
+    document.querySelectorAll('[data-cart-count]').forEach(el => {
+        el.textContent = total
+    })
+}
+
+function mostrarToastCarrinho(texto) {
+    const anterior = document.querySelector('.cart-toast')
+    if (anterior) anterior.remove()
+
+    const emSubpasta = window.location.pathname.includes('/html/')
+    const linkCarrinho = emSubpasta ? './carrinho.html' : './html/carrinho.html'
+
+    const toast = document.createElement('div')
+    toast.className = 'cart-toast'
+    toast.innerHTML = `
+        <span>${texto}</span>
+        <a href="${linkCarrinho}">Ver Carrinho</a>
+    `
+    document.body.appendChild(toast)
+
+    setTimeout(() => {
+        if (toast.parentNode) toast.remove()
+    }, 3500)
+}
+
+// =========================================================
+// CONTROLE DE PERMISSÕES DE ADMINISTRADOR
+// =========================================================
 function isUsuarioAdmin() {
     const token = localStorage.getItem('token')
     if (!token) return false
 
     const valoresAdmin = ['admin', 'administrador', 'adm', 'true', '1']
 
-    // 1. Checa chaves comuns no localStorage
     const chavesTipo = ['usuarioTipo', 'tipo', 'role', 'perfil', 'cargo', 'isAdmin', 'admin']
     for (const chave of chavesTipo) {
         const valor = localStorage.getItem(chave)
@@ -91,7 +273,6 @@ function isUsuarioAdmin() {
         }
     }
 
-    // 2. Checa objeto 'usuario' serializado no localStorage (caso exista)
     try {
         const usuarioObj = JSON.parse(localStorage.getItem('usuario') || 'null')
         if (usuarioObj) {
@@ -104,7 +285,6 @@ function isUsuarioAdmin() {
         // Ignora erro de parse
     }
 
-    // 3. Checa payload do JWT
     const payload = decodificarJwt(token)
     if (payload) {
         const campoJwt = payload.tipo || payload.role || payload.perfil || payload.cargo || payload.isAdmin || payload.admin
@@ -116,12 +296,10 @@ function isUsuarioAdmin() {
     return false
 }
 
-// Aplica ou remove a classe .is-admin no body para exibir/ocultar funções de admin
 function atualizarPermissoesAdmin() {
     const admin = isUsuarioAdmin()
     document.body.classList.toggle('is-admin', admin)
 
-    // Atualiza indicador no cabeçalho se existir
     const pill = document.getElementById('header-user-pill')
     if (pill) {
         const token = localStorage.getItem('token')
@@ -141,7 +319,6 @@ function atualizarPermissoesAdmin() {
     return admin
 }
 
-// Bloqueia visualização de páginas administrativas para quem não é admin
 function protegerPaginaAdmin() {
     const arquivoAtual = window.location.pathname.split('/').pop()
     if (PAGINAS_ADMIN.includes(arquivoAtual) && !isUsuarioAdmin()) {
@@ -158,7 +335,6 @@ function protegerPaginaAdmin() {
     }
 }
 
-// Injeta o ícone (favicon) automaticamente em todas as páginas
 function injetarFavicon() {
     if (document.querySelector('link[rel*="icon"]')) return
     const emSubpasta = window.location.pathname.includes('/html/')
@@ -171,7 +347,6 @@ function injetarFavicon() {
     document.head.appendChild(link)
 }
 
-// Injeta rodapé com E-mail, GitHub e Telefone em todas as páginas
 function injetarRodape() {
     if (document.querySelector('footer.site-footer')) return
 
@@ -205,12 +380,9 @@ function injetarRodape() {
     document.body.appendChild(footer)
 }
 
-// Inicialização automática em todas as páginas
 document.addEventListener('DOMContentLoaded', () => {
-    // 0. Garante o favicon em todas as páginas
     injetarFavicon()
 
-    // 1. Injeta barra superior nas subpáginas (frontend/html/*.html)
     if (!document.querySelector('header')) {
         const header = document.createElement('header')
         header.className = 'topbar'
@@ -222,6 +394,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 </a>
                 <div class="topbar-actions">
                     <span id="header-user-pill" class="user-pill">Visitante</span>
+                    <a href="./produto_listar.html" class="nav-back-btn">Catálogo</a>
+                    <a href="./pedido_listar.html" class="nav-back-btn">Vendas</a>
+                    <a href="./produto_cadastrar.html" class="nav-back-btn" data-admin-only="true">+ Obra</a>
+                    <a href="./carrinho.html" id="header-cart-btn" class="nav-cart-btn">
+                        🛒 Carrinho <span id="cart-badge" class="cart-badge">0</span>
+                    </a>
                     <a href="../index.html" class="nav-back-btn">← Início</a>
                 </div>
             </div>
@@ -229,14 +407,11 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.prepend(header)
     }
 
-    // 2. Aplica controle de visibilidade de admin e protege subpáginas restritas
     atualizarPermissoesAdmin()
     protegerPaginaAdmin()
-
-    // 3. Injeta o rodapé com e-mail, GitHub e telefone
     injetarRodape()
+    atualizarBadgeCarrinho()
 
-    // 4. Reage automaticamente quando login.js altera a sessão no index.html (sem precisar recarregar)
     const secaoLogado = document.getElementById('secao_usuario_logado')
     if (secaoLogado) {
         const observer = new MutationObserver(() => atualizarPermissoesAdmin())
@@ -250,5 +425,8 @@ document.addEventListener('DOMContentLoaded', () => {
         })
     }
 
-    window.addEventListener('storage', atualizarPermissoesAdmin)
+    window.addEventListener('storage', () => {
+        atualizarPermissoesAdmin()
+        atualizarBadgeCarrinho()
+    })
 })
