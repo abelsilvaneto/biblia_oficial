@@ -67,7 +67,7 @@ function validarCPFMatematicamente(cpfBruto) {
     if (cpf.length !== 11) return false
 
     // Rejeita sequências repetidas conhecidas (ex: 111.111.111-11)
-    if (/^(\d){10}$/.test(cpf)) return false
+    if (/^(\d)\1{10}$/.test(cpf)) return false
 
     // Cálculo do 1º dígito verificador
     let soma = 0
